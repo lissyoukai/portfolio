@@ -1,107 +1,447 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tullysub — Liss Maslichenko</title>
-  <meta name="description" content="Tullysub, a product design case study about shared subscriptions, reimbursements and spending visibility.">
+  <meta name="description" content="Приложение для контроля подписок: видно, сколько уходит в месяц, кто за что платит в совместных планах и когда будет следующее списание.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="tullysub.css">
-  <script src="tullysub.js" defer></script>
+  <script src="main.js" defer></script>
 </head>
-<body class="tully">
-  <header class="tully-header">
-    <div class="container tully-header__inner">
-      <a class="logo" data-home href="index.html">₊˚⊹ Liss ⊹˚₊</a>
-      <div class="tully-header__actions">
-        <a class="tully-back" data-home href="index.html#work" data-copy="work">All work</a>
-        <div class="lang" role="group" aria-label="Language" data-label="language" hidden>
-          <button type="button" class="lang__btn" lang="en" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang__btn" lang="ru" data-lang="ru" aria-pressed="false">RU</button>
+<body class="paper-case-page">
+  <!-- site-header:start -->
+  <!-- icon set: used via <svg><use href="#i-…"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-telegram" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="11" fill="currentColor"/>
+      <path fill="#fff" d="M6.1 11.7 16.6 7.6c.5-.2.9.1.8.9l-1.8 8.4c-.1.6-.5.8-1 .5l-2.7-2-1.3 1.3c-.2.2-.3.3-.6.3l.2-2.8 5-4.6c.2-.2 0-.3-.3-.1l-6.2 3.9-2.7-.8c-.6-.2-.6-.6.1-.9Z"/>
+    </symbol>
+    <symbol id="i-at" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/>
+      </g>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2.5H7a2.5 2.5 0 0 0-2.5 2.5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8Z"/>
+        <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-work" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
+        <rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/>
+        <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16">
+      <path d="M4.229 11.771 11.771 4.229M6.115 4.229h5.657v5.657" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="12" height="12" rx="3"/>
+        <path d="M15 9V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h3"/>
+      </g>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="header" lang="en">
+    <div class="header__inner container">
+      <a class="logo" href="index.html#top" aria-label="Liss — home">₊˚⊹ Liss ⊹˚₊</a>
+
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#work" data-i18n="nav.work">Work</a>
+        <div class="nav__contact">
+          <button type="button" class="nav__btn" aria-expanded="false" aria-controls="contact-pop" data-i18n="nav.contact">Contact</button>
+          <div class="pop" id="contact-pop" hidden>
+            <div class="pop__group">
+              <span class="pop__label">main contacts</span>
+              <div class="pop__list">
+                <a class="link-pill" href="https://t.me/maslichenko" target="_blank" rel="noopener">
+                  <span class="link-pill__lead"><svg class="link-pill__icon" aria-hidden="true"><use href="#i-telegram"/></svg><span>telegram</span></span>
+                  <svg class="link-pill__trail" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+                <button class="link-pill" type="button" data-copy="maslicenkoelizaveta306@gmail.com" title="maslicenkoelizaveta306@gmail.com">
+                  <span class="link-pill__lead"><svg class="link-pill__icon" aria-hidden="true"><use href="#i-at"/></svg><span class="copy-label" data-default="email">email</span></span>
+                  <span class="link-pill__trail copy-icon"><svg class="copy-icon__copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="copy-icon__check" aria-hidden="true"><use href="#i-check"/></svg></span>
+                </button>
+                <a class="link-pill" href="https://drive.google.com/drive/folders/1ysAbwX6BKKPw4SbuWh8XuGzZsaMUZQj8" target="_blank" rel="noopener">
+                  <span class="link-pill__lead"><svg class="link-pill__icon" aria-hidden="true"><use href="#i-doc"/></svg><span>CV</span></span>
+                  <svg class="link-pill__trail" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang__btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria="menu.open" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
+
+    <nav class="mobile-menu pop" id="mobile-menu" aria-label="Mobile" hidden>
+      <div class="pop__group">
+        <span class="pop__label">navigation</span>
+        <div class="pop__list">
+          <a class="link-pill" href="index.html#work">
+            <span class="link-pill__lead"><svg class="link-pill__icon" aria-hidden="true"><use href="#i-work"/></svg><span data-i18n="nav.work">Work</span></span>
+            <svg class="link-pill__trail" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="pop__group">
+        <span class="pop__label">main contacts</span>
+        <div class="pop__list">
+          <a class="link-pill" href="https://t.me/maslichenko" target="_blank" rel="noopener">
+            <span class="link-pill__lead"><svg class="link-pill__icon" aria-hidden="true"><use href="#i-telegram"/></svg><span>telegram</span></span>
+            <svg class="link-pill__trail" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <button class="link-pill" type="button" data-copy="maslicenkoelizaveta306@gmail.com" title="maslicenkoelizaveta306@gmail.com">
+            <span class="link-pill__lead"><svg class="link-pill__icon" aria-hidden="true"><use href="#i-at"/></svg><span class="copy-label" data-default="email">email</span></span>
+            <span class="link-pill__trail copy-icon"><svg class="copy-icon__copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="copy-icon__check" aria-hidden="true"><use href="#i-check"/></svg></span>
+          </button>
+          <a class="link-pill" href="https://drive.google.com/drive/folders/1ysAbwX6BKKPw4SbuWh8XuGzZsaMUZQj8" target="_blank" rel="noopener">
+            <span class="link-pill__lead"><svg class="link-pill__icon" aria-hidden="true"><use href="#i-doc"/></svg><span>CV</span></span>
+            <svg class="link-pill__trail" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </nav>
   </header>
+  <!-- site-header:end -->
 
-  <main class="container">
-    <section class="tully-hero" aria-labelledby="tully-title">
-      <div class="tully-hero__title">
-        <img src="assets/tullysub-icon.png" width="48" height="48" alt="">
-        <h1 id="tully-title">Tullysub</h1>
+  <main class="paper-case container" id="top">
+    <section class="paper-intro" aria-labelledby="case-title">
+      <img class="paper-case-image" src="assets/tullysub/case-cover.webp" srcset="assets/tullysub/case-cover-small.webp 948w, assets/tullysub/case-cover.webp 1896w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 996px) calc(100vw - 48px), 948px" width="1896" height="1066" fetchpriority="high" alt="Карточка совместной подписки Duolingo в Tullysub в тёмной теме">
+      <div class="paper-intro__details">
+        <div class="paper-stack">
+          <h1 id="case-title">Tullysub</h1>
+          <p>Приложение для контроля подписок: видно, сколько уходит в месяц, кто за что платит в совместных планах и когда будет следующее списание.</p>
+        </div>
+        <dl class="paper-project-facts">
+          <div>
+            <dt>Роль</dt>
+            <dd>Product Designer. Кабинетное исследование, сегментный и конкурентный анализ, UX/UI, UI-система</dd>
+          </div>
+          <div>
+            <dt>Инструменты</dt>
+            <dd>Figma, FigJam, Notion, Perplexity, ChatGPT, Claude, Banani AI</dd>
+          </div>
+          <div>
+            <dt>Сроки</dt>
+            <dd>Декабрь 2025 — Апрель 2026</dd>
+          </div>
+        </dl>
       </div>
-      <p class="tully-hero__intro" data-copy="intro">A mobile app concept for seeing what you spend on subscriptions and who owes what on shared plans.</p>
-      <p class="tully-hero__meta"><span data-copy="role">Product Designer</span><span data-copy="dates">December 2025 – April 2026</span></p>
-      <nav class="tully-jump" aria-label="Case sections" data-label="sections">
-        <a href="#shared" data-copy="shared">Shared plans</a>
-        <a href="#spending" data-copy="spending">Spending</a>
-        <a href="#research" data-copy="research">Research</a>
-      </nav>
-      <picture class="tully-hero__image">
-        <source media="(max-width: 600px)" srcset="assets/tullysub-cover-mobile.webp" width="335" height="225">
-        <img src="assets/tullysub-cover.webp" width="948" height="580" fetchpriority="high" alt="Tullysub screens for the budget, subscription list and spending analytics" data-alt="heroAlt">
-      </picture>
     </section>
 
-    <section class="tully-section" id="shared" aria-labelledby="shared-title">
-      <div class="tully-section__intro">
-        <p class="tully-kicker" data-copy="shared">Shared plans</p>
-        <h2 id="shared-title" data-copy="sharedTitle">See who pays and who’s paid back</h2>
-        <p data-copy="sharedIntro">On a shared plan, the person paying for the service often tracks everyone’s share in chat. The subscription card keeps each person’s role and payment status together.</p>
+    <hr class="paper-rule">
+    <section class="paper-context paper-stack">
+      <h2>Контекст и задача</h2>
+      <p>Люди редко знают, сколько на самом деле тратят на подписки. Списания размыты по датам, сервисам и устройствам и проходят в фоне, без напоминаний. Часть подписок делят с семьёй или друзьями, и договорённость о том, кто кому сколько должен, нигде не фиксируется.</p>
+      <p class="paper-inline paper-context__task"><span>Задача:</span><span>спроектировать приложение, которое помогает контролировать подписки: видеть расходы, управлять совместными планами и не сталкиваться с неожиданными списаниями.</span></p>
+    </section>
+    <hr class="paper-rule">
+
+    <section class="paper-section paper-section--columns" id="research">
+      <div class="paper-stack">
+        <h2>Исследование</h2>
+        <p>Изучила жалобы пользователей, отзывы в App Store и Google Play, форумы Reddit и документацию Apple и Google.</p>
       </div>
-      <ul class="tully-phones">
-        <li><a href="assets/tullysub/roles1.webp"><img src="assets/tullysub/roles1.webp" width="540" height="1115" loading="lazy" alt="Enlarge the shared subscription card with the plan owner’s role" data-alt="roles1Alt"></a></li>
-        <li><a href="assets/tullysub/roles2.webp"><img src="assets/tullysub/roles2.webp" width="540" height="1115" loading="lazy" alt="Enlarge the screen for choosing a participant’s role and share" data-alt="roles2Alt"></a></li>
-        <li><a href="assets/tullysub/roles3.webp"><img src="assets/tullysub/roles3.webp" width="540" height="1115" loading="lazy" alt="Enlarge the invitation screen with the participant’s share" data-alt="roles3Alt"></a></li>
-        <li><a href="assets/tullysub/roles4.webp"><img src="assets/tullysub/roles4.webp" width="540" height="1115" loading="lazy" alt="Enlarge the subscription card with roles and payment statuses" data-alt="roles4Alt"></a></li>
-      </ul>
-      <div class="tully-decision">
-        <h3 data-copy="repayTitle">Confirm that a share was paid back</h3>
-        <p data-copy="repayText">A participant marks their share as sent. The plan owner confirms receipt, and the card records that the share has been paid.</p>
+      <dl class="paper-research-stats">
+        <div><dt>19%</dt><dd>россиян каждый месяц платят за подписки, о которых забыли.</dd></div>
+        <div><dt>48%</dt><dd>пользуются зарубежными сервисами через обходные пути: платят с разных карт и аккаунтов, поэтому списания ещё сложнее отследить.</dd></div>
+      </dl>
+    </section>
+    <hr class="paper-rule">
+
+    <section class="paper-section paper-audience">
+      <h2>Для кого это важнее всего</h2>
+      <div class="paper-section--columns">
+        <p class="paper-inline paper-job-story"><span>Job story:</span><span>Когда у меня много регулярных списаний и я не помню все даты продления, я хочу видеть все подписки в одном месте, чтобы успеть отменить ненужное до списания.</span></p>
+        <div class="paper-stack paper-stack--tight">
+          <h3>Пользователи с 5+ подписками</h3>
+          <p>Уже накопился «подписочный хвост»: стриминг, облако, AI-сервисы, приложения. Им нужен единый обзор и понятные даты списаний.</p>
+        </div>
       </div>
-      <a class="tully-figure" href="assets/tullysub/reimbursement.webp">
-        <img src="assets/tullysub/reimbursement.webp" width="1600" height="1330" loading="lazy" alt="Enlarge the flow for recording and confirming a reimbursement" data-alt="repayAlt">
-      </a>
+      <div class="paper-section--columns">
+        <p class="paper-inline paper-job-story"><span>Job story:</span><span>Когда я управляю совместной подпиской, я хочу видеть, кто оплачивает, а кто пользуется, чтобы не было путаницы и конфликтов.</span></p>
+        <div class="paper-stack paper-stack--tight">
+          <h3>Организатор совместной подписки</h3>
+          <p>Тот, кто «держит» план: оплачивает, добавляет участников, разбирается с доступом. Кто за что отвечает, участники решают сами, и платформы здесь не помогают.</p>
+        </div>
+      </div>
+    </section>
+    <hr class="paper-rule">
+
+    <section class="paper-section paper-market">
+      <div class="paper-stack">
+        <h2 id="market-title">Что уже есть на рынке и почему этого недостаточно</h2>
+        <p>Протестировала 7 приложений из App Store. Большинство работают как умный блокнот: удобно добавить вручную, но не более того.</p>
+      </div>
+      <div class="paper-market__scroll" tabindex="0" role="region" aria-labelledby="market-title">
+        <ul class="paper-market__list">
+          <li class="paper-competitor">
+            <div class="paper-competitor__icon"><img src="assets/tullysub/competitors/subsee.webp" width="100" height="100" loading="lazy" alt=""></div>
+            <div class="paper-stack paper-stack--tight">
+              <h3>Subsee</h3>
+              <p>Чистый ручной трекер. Есть пометка «индивидуальная / совместная» — но это только метка, не функционал. Shared-подписки не реализованы.</p>
+            </div>
+          </li>
+          <li class="paper-competitor">
+            <div class="paper-competitor__icon"><img src="assets/tullysub/competitors/orbit.webp" width="100" height="100" loading="lazy" alt=""></div>
+            <div class="paper-stack paper-stack--tight">
+              <h3>Orbit</h3>
+              <p>Космическая тема — красивая <br />концепция. Но «автоматическое» добавление — это пошаговая инструкция: скопируй запрос, открой почту, вставь, сделай скриншот, пришли нам. Это не автоматизация — это симуляция автоматизации.</p>
+            </div>
+          </li>
+          <li class="paper-competitor">
+            <div class="paper-competitor__icon"><img src="assets/tullysub/competitors/subo.webp" width="100" height="100" loading="lazy" alt=""></div>
+            <div class="paper-stack paper-stack--tight">
+              <h3>Subo</h3>
+              <p>Один из лучших по UI — чистый, стильный. Но: нет автоматизации, нет shared-подписок. Всё сводится к ручному вводу.</p>
+            </div>
+          </li>
+          <li class="paper-competitor">
+            <div class="paper-competitor__icon"><img src="assets/tullysub/competitors/subscrab.webp" width="100" height="100" loading="lazy" alt=""></div>
+            <div class="paper-stack paper-stack--tight">
+              <h3>SubsCrab</h3>
+              <p>Хорошая аналитика и календарик. Автоматическое добавление через почту — только Gmail, и при тестировании не сработало. Непрозрачно, как именно сканируются письма.</p>
+            </div>
+          </li>
+          <li class="paper-competitor">
+            <div class="paper-competitor__icon"><img src="assets/tullysub/competitors/bobby.webp" width="100" height="100" loading="lazy" alt=""></div>
+            <div class="paper-stack paper-stack--tight">
+              <h3>Bobby</h3>
+              <p>Минимальный и простой. Только ручной ввод, без автоматизации, без аналитики. Трекер в чистом виде.</p>
+            </div>
+          </li>
+          <li class="paper-competitor">
+            <div class="paper-competitor__icon"><img src="assets/tullysub/competitors/subby.webp" width="100" height="100" loading="lazy" alt=""></div>
+            <div class="paper-stack paper-stack--tight">
+              <h3>Subby</h3>
+              <p>Простой и минималистичный. Базовая аналитика на главном экране. Нет ничего сверх этого.</p>
+            </div>
+          </li>
+          <li class="paper-competitor">
+            <div class="paper-competitor__icon"><img src="assets/tullysub/competitors/subtracky.webp" width="100" height="100" loading="lazy" alt=""></div>
+            <div class="paper-stack paper-stack--tight">
+              <h3>Subtracky</h3>
+              <p>Плохой UI. Основной функционал — только за оплату. QR-код есть, но недоступен на бесплатном тарифе.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <p class="paper-inline"><span>Вывод:</span><span>рынок предлагает либо ручной контроль, либо автоматизацию с большим риском. Прозрачного privacy-first решения для совместных подписок нет.</span></p>
+    </section>
+    <hr class="paper-rule">
+
+    <section class="paper-section paper-stack">
+      <h2>Проблема</h2>
+      <p>Люди не знают, сколько тратят на подписки, и не могут договориться о совместных. Вносить всё вручную слишком утомительно, а автоматизации страшно доверить банк и почту.</p>
+    </section>
+    <hr class="paper-rule">
+
+    <section class="paper-section paper-goals">
+      <h2>Цель</h2>
+      <div class="paper-goals__columns">
+        <div class="paper-stack paper-stack--tight">
+          <h3>Для пользователя</h3>
+          <p>Быстро увидеть все подписки и сумму в месяц, а в совместных понимать, кто платит и кто уже вернул свою долю.</p>
+        </div>
+        <div class="paper-stack paper-stack--tight">
+          <h3>Для продукта</h3>
+          <p>Дать пользу до того, как просить доступ к данным. Прозрачность и уведомления работают сразу, банк подключается по желанию.</p>
+        </div>
+        <div class="paper-stack paper-stack--tight">
+          <h3>Для бизнеса</h3>
+          <p>Выделиться среди трекеров-блокнотов за счёт совместных подписок и privacy-first подхода и удержать пользователей после первой недели. Подключение банка в перспективе может стать основой платных функций.</p>
+        </div>
+      </div>
     </section>
 
-    <section class="tully-section" id="spending" aria-labelledby="spending-title">
-      <div class="tully-section__intro">
-        <p class="tully-kicker" data-copy="spending">Spending</p>
-        <h2 id="spending-title" data-copy="spendTitle">See the month’s total at a glance</h2>
-        <p data-copy="spendIntro">When charges land on different dates, the monthly total is easy to miss. The home screen shows spending against the budget, upcoming charges and the most expensive subscriptions.</p>
+    <section class="paper-hypothesis paper-hypothesis--roles" id="hypothesis-1" aria-labelledby="hypothesis-1-title">
+      <div class="paper-stack">
+        <p class="paper-cluster">Кластер 01 · Совместные подписки</p>
+        <h2 class="paper-hypothesis__title" id="hypothesis-1-title">Роли и статус оплаты</h2>
+        <div class="paper-hypothesis__columns">
+          <div class="paper-hypothesis__story">
+            <blockquote>«Когда я пользуюсь совместной подпиской, я хочу сразу видеть роль каждого участника и статус оплаты, чтобы не конфликтовать и не уточнять вручную»</blockquote>
+            <ul class="paper-hypothesis__tags" aria-label="Целевые метрики гипотезы">
+              <li lang="en">Activation ↑</li>
+              <li lang="en">Retention ↑</li>
+            </ul>
+          </div>
+          <dl class="paper-hypothesis__details">
+            <div class="paper-stack">
+              <dt>Боль</dt>
+              <dd>В совместных подписках пользователи не понимают, кто за что платит и в каком статусе находится оплата.</dd>
+            </div>
+            <div class="paper-stack">
+              <dt>Решение</dt>
+              <dd>Карточка совместной подписки явно отображает роль каждого участника (владелец / соплатильщик / пользуется) и статус компенсации.</dd>
+            </div>
+          </dl>
+        </div>
       </div>
-      <a class="tully-figure" href="assets/tullysub/budget.webp">
-        <img src="assets/tullysub/budget.webp" width="1440" height="809" loading="lazy" alt="Enlarge the home screen and monthly budget designs" data-alt="budgetAlt">
-      </a>
-      <div class="tully-decision">
-        <h3 data-copy="trendsTitle">Spot spikes over a longer period</h3>
-        <p data-copy="trendsText">The analytics screen compares 1, 6 and 12 months and calls out spending spikes and subscriptions with overlapping functions.</p>
-      </div>
-      <a class="tully-figure" href="assets/tullysub/trends.webp">
-        <img src="assets/tullysub/trends.webp" width="1440" height="553" loading="lazy" alt="Enlarge the spending trends and insights designs" data-alt="trendsAlt">
-      </a>
+      <img class="paper-case-image" src="assets/tullysub/shared-roles.webp" width="1896" height="1068" loading="lazy" decoding="async" alt="Четыре экрана совместной подписки Duolingo: карточка, добавление участника, приглашение и статус оплаты">
     </section>
 
-    <section class="tully-section" id="research" aria-labelledby="research-title">
-      <div class="tully-section__intro">
-        <p class="tully-kicker" data-copy="research">Research</p>
-        <h2 id="research-title" data-copy="researchTitle">What shaped the prototype</h2>
-        <p data-copy="researchIntro">I reviewed app-store feedback, forum discussions and platform documentation, and tested seven App Store trackers. Two needs stood out: keeping track of recurring charges and knowing who had paid their share of a shared plan.</p>
+    <section class="paper-hypothesis paper-hypothesis--reimbursement" id="hypothesis-2" aria-labelledby="hypothesis-2-title">
+      <div class="paper-stack">
+        <h2 class="paper-hypothesis__title" id="hypothesis-2-title">Гипотеза 2 · Фиксация компенсации в совместных подписках</h2>
+        <div class="paper-hypothesis__columns">
+          <div class="paper-hypothesis__story">
+            <blockquote>«Когда я оплачиваю совместную подписку, я хочу видеть и контролировать статус компенсации участников — чтобы не напоминать вручную и избегать конфликтов.»</blockquote>
+            <ul class="paper-hypothesis__tags" aria-label="Целевые метрики гипотезы">
+              <li lang="en">Activation ↑</li>
+              <li lang="en">Retention ↑</li>
+            </ul>
+          </div>
+          <dl class="paper-hypothesis__details">
+            <div class="paper-stack">
+              <dt>Боль</dt>
+              <dd>Договорённости о компенсации остаются незафиксированными. Пользователи забывают, кто и когда компенсировал свою долю.</dd>
+            </div>
+            <div class="paper-stack">
+              <dt>Решение</dt>
+              <dd>Сценарий фиксации компенсации с уведомлениями и подтверждением владельца. Статус обновляется в реальном времени.</dd>
+            </div>
+          </dl>
+        </div>
       </div>
-      <details class="tully-details">
-        <summary data-copy="researchMore">How the findings informed the design</summary>
-        <p data-copy="researchDetail">Manual entry was common in the apps I tested, and tagging a plan as shared often stopped at the label. That led me to design separate roles and a confirmation flow for repayments, alongside the monthly overview.</p>
-      </details>
-      <div class="tully-outcome">
-        <h3 data-copy="outcomeTitle">Project outcome</h3>
-        <p data-copy="outcomeText">I took the concept from desk research and competitive analysis to mobile flows and a UI system. The prototype shows how someone can check their spending, see who is responsible for a shared plan and record a reimbursement. Product metrics were unavailable.</p>
+      <img class="paper-case-image" src="assets/tullysub/shared-reimbursement.webp" width="1896" height="1576" loading="lazy" decoding="async" alt="Сценарий компенсации в тёмной теме: напоминание, отметка участника, подтверждение владельца и история">
+    </section>
+
+    <section class="paper-hypothesis paper-hypothesis--trends" id="hypothesis-4" aria-labelledby="hypothesis-4-title">
+      <div class="paper-stack">
+        <p class="paper-cluster">Кластер 02 · Личная аналитика</p>
+        <h2 class="paper-hypothesis__title" id="hypothesis-4-title">Гипотеза 4 · Динамика расходов и инсайты</h2>
+        <div class="paper-hypothesis__columns">
+          <div class="paper-hypothesis__story">
+            <blockquote>«Когда у меня несколько подписок с разными типами оплаты, я хочу видеть, как меняются расходы со временем и получать подсказки об оптимизации, чтобы понимать, где можно сократить траты.»</blockquote>
+            <ul class="paper-hypothesis__tags" aria-label="Целевые метрики гипотезы">
+              <li lang="en">Activation ↑</li>
+              <li lang="en">Retention ↑</li>
+              <li lang="en">Referral ↑</li>
+            </ul>
+          </div>
+          <dl class="paper-hypothesis__details">
+            <div class="paper-stack">
+              <dt>Боль</dt>
+              <dd>Пользователи редко анализируют расходы в долгосрочной перспективе. Годовые подписки создают крупные разовые расходы — незаметные без аналитики.</dd>
+            </div>
+            <div class="paper-stack">
+              <dt>Решение</dt>
+              <dd>Экран аналитики с динамикой за 1 / 6 / 12 месяцев и системой автоматических инсайтов: пересечения функций, пиковые платежи.</dd>
+            </div>
+          </dl>
+        </div>
       </div>
+      <img class="paper-case-image" src="assets/tullysub/spending-trends.webp" width="1896" height="728" loading="lazy" decoding="async" alt="Шесть экранов аналитики: динамика трат, сравнение похожих подписок и сценарий отключения автопродления">
+    </section>
+
+    <section class="paper-hypothesis" id="hypothesis-5" aria-labelledby="hypothesis-5-title">
+      <div class="paper-stack">
+        <h2 class="paper-hypothesis__title" id="hypothesis-5-title">Гипотеза 5 · Бюджет на главном экране</h2>
+        <div class="paper-hypothesis__columns">
+          <div class="paper-hypothesis__story">
+            <blockquote>«Когда я оплачиваю несколько подписок, я хочу быстро понять, сколько трачу в месяц — чтобы контролировать бюджет и не выходить за его пределы.»</blockquote>
+            <ul class="paper-hypothesis__tags" aria-label="Целевые метрики гипотезы">
+              <li lang="en">Activation ↑</li>
+              <li lang="en">Retention ↑</li>
+            </ul>
+          </div>
+          <dl class="paper-hypothesis__details">
+            <div class="paper-stack">
+              <dt>Боль</dt>
+              <dd>Пользователи с несколькими подписками не осознают общий объём расходов — списания размыты по датам и сервисам.</dd>
+            </div>
+            <div class="paper-stack">
+              <dt>Решение</dt>
+              <dd>Главный экран: фактические расходы за месяц, сравнение с бюджетом, визуальное выделение самых дорогих подписок.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <img class="paper-case-image" src="assets/tullysub/spending-budget.webp" width="1896" height="1066" loading="lazy" decoding="async" alt="Тёмные экраны главной и бюджета с календарём, суммой расходов и долями подписок">
+    </section>
+
+    <section class="paper-hypothesis" id="hypothesis-6" aria-labelledby="hypothesis-6-title">
+      <div class="paper-stack">
+        <p class="paper-cluster">Кластер 03 · Онбординг</p>
+        <h2 class="paper-hypothesis__title" id="hypothesis-6-title">Гипотеза 6 · Подключение банка</h2>
+        <div class="paper-hypothesis__columns">
+          <div class="paper-hypothesis__story">
+            <blockquote>«Когда я начинаю пользоваться сервисом, я хочу быстро увидеть реальную картину расходов — без ручного ввода и без страха за данные.»</blockquote>
+            <ul class="paper-hypothesis__tags" aria-label="Целевые метрики гипотезы">
+              <li lang="en">Activation ↑</li>
+              <li lang="en">Revenue ↑</li>
+            </ul>
+          </div>
+          <dl class="paper-hypothesis__details">
+            <div class="paper-stack">
+              <dt>Боль</dt>
+              <dd>Пользователь не помнит все свои подписки. Ручное добавление каждой — когнитивно тяжёлая задача. Возникает недоверие: «приложение хочет доступ к банку — это опасно». Результат — высокий drop-off уже на этапе настройки.</dd>
+            </div>
+            <div class="paper-stack">
+              <dt>Решение</dt>
+              <dd>Подключение банка как один из четырёх способов добавить подписки. Перед выбором банка — экран с объяснением безопасности. Три прозрачных этапа после подключения.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="paper-video-slot" aria-hidden="true"></div>
+    </section>
+
+    <section class="paper-hypothesis" id="hypothesis-7" aria-labelledby="hypothesis-7-title">
+      <div class="paper-stack">
+        <h2 class="paper-hypothesis__title" id="hypothesis-7-title">Гипотеза 7 · Честные ожидания</h2>
+        <div class="paper-hypothesis__columns">
+          <div class="paper-hypothesis__story">
+            <blockquote>«Когда я устанавливаю сервис, я хочу понимать, что именно он делает и чего не делает — чтобы использовать его правильно.»</blockquote>
+            <ul class="paper-hypothesis__tags" aria-label="Целевые метрики гипотезы">
+              <li lang="en">Activation ↑</li>
+              <li lang="en">Retention ↑</li>
+            </ul>
+          </div>
+          <dl class="paper-hypothesis__details">
+            <div class="paper-stack">
+              <dt>Боль</dt>
+              <dd>Пользователь ожидает автоматических списаний. Разочаровывается, когда сервис не переводит деньги — churn в первые 7 дней.</dd>
+            </div>
+            <div class="paper-stack">
+              <dt>Решение</dt>
+              <dd>Онбординг-экран с чётким объяснением: Tullysub не списывает деньги и не является банком. Фиксирует договорённости и уведомляет.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="paper-video-slot" aria-hidden="true"></div>
     </section>
   </main>
 
-  <footer class="tully-footer container">
-    <a class="tully-back" data-home href="index.html#work" data-copy="work">All work</a>
-    <a class="tully-back" href="https://t.me/maslichenko">Telegram</a>
+  <footer class="footer container">
+    <div class="paper-case-footer" lang="en">
+      <span>made thoughtfully, late at night ₊⊹</span>
+      <a href="https://t.me/maslichenko">Telegram ↗</a>
+      <a href="https://maslichenkoea.framer.website/project-geologyscience.ru">Next project → GeologyScience.ru</a>
+    </div>
   </footer>
 </body>
 </html>

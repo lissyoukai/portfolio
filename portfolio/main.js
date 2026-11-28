@@ -25,7 +25,6 @@ const I18N = {
     "tag.ia": "Information Architecture",
     "tag.redesign": "Redesign",
     "tullysub.desc": "Subscription management for personal and shared plans. A mobile app with role-based access, payment-status tracking, and a spend-analytics screen — built to help users control recurring expenses and avoid losing money on forgotten services.",
-    "tullysub.open": "Open Tullysub case",
     "tullysub.alt": "Three Tullysub app screens: budget dashboard, empty subscriptions list and spending analytics",
     "fefuone.title": "FEFUone · Event Builder",
     "fefuone.desc": "Event management module for FEFU's university platform. Organizers book venues, equipment and services in one step — with live capacity checks and availability — then move through moderation and approvals with clear statuses.",
@@ -67,8 +66,10 @@ function initialLang() {
 function applyLang(lang) {
   const dict = { ...I18N.en, ...(I18N[lang] || {}) };
   currentLang = lang;
-  document.documentElement.lang = lang;
-  document.title = dict["page.title"];
+  if (!document.body.classList.contains("paper-case-page")) {
+    document.documentElement.lang = lang;
+    document.title = dict["page.title"];
+  }
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const text = dict[el.dataset.i18n];
@@ -81,6 +82,9 @@ function applyLang(lang) {
   document.querySelectorAll(".lang__btn").forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
   });
+  document.querySelectorAll('.header a[href^="index.html"]').forEach((link) => {
+    link.setAttribute("href", `index.html?lang=${lang}${link.hash}`);
+  });
   const caseLink = document.querySelector(".case--tullysub .case__cover--link");
   if (caseLink) caseLink.href = `tullysub.html?lang=${lang}`;
   updateMenuLabel();
@@ -90,6 +94,11 @@ document.querySelectorAll(".lang__btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     applyLang(btn.dataset.lang);
     saveLang(btn.dataset.lang);
+    const url = new URL(location.href);
+    if (url.searchParams.has("lang")) {
+      url.searchParams.set("lang", btn.dataset.lang);
+      try { history.replaceState(null, "", url); } catch { /* file preview */ }
+    }
   });
 });
 

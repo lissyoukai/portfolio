@@ -383,6 +383,8 @@ a.link-pill:hover .link-pill__trail { transform: translate(1px, -1px); }
   overflow: hidden;
 }
 
+.case__cover--link { display: block; }
+
 .case__cover img,
 .case__cover picture {
   width: 100%;
@@ -726,31 +728,4 @@ a.link-pill:hover .link-pill__trail { transform: translate(1px, -1px); }
 @media (max-width: 360px) {
   .contacts__item { gap: 4px; padding: 6px 4px; font-size: 14px; }
   .contacts__lead { width: 14px; height: 14px; }
-}
-
-.case__cover--link {
-  position: relative;
-  display: block;
-  cursor: pointer;
-}
-
-.case__open {
-  position: absolute;
-  inset: auto 12px 12px auto;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 15px;
-  border-radius: 999px;
-  color: var(--ink);
-  background: var(--paper);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.case__cover--link:hover .case__open,
-.case__cover--link:focus-visible .case__open {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }

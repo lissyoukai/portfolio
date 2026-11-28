@@ -22,6 +22,12 @@
 </head>
 <body>
 
+  <div class="sky" aria-hidden="true">
+    <canvas class="sky__glow"></canvas>
+    <canvas class="sky__stars"></canvas>
+  </div>
+
+  <!-- site-header:start -->
   <!-- icon set: used via <svg><use href="#i-…"/></svg> -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-telegram" viewBox="0 0 24 24">
@@ -60,12 +66,7 @@
     </symbol>
   </svg>
 
-  <div class="sky" aria-hidden="true">
-    <canvas class="sky__glow"></canvas>
-    <canvas class="sky__stars"></canvas>
-  </div>
-
-  <header class="header">
+  <header class="header" lang="en">
     <div class="header__inner container">
       <a class="logo" href="#top" aria-label="Liss — home">₊˚⊹ Liss ⊹˚₊</a>
 
@@ -135,6 +136,7 @@
       </div>
     </nav>
   </header>
+  <!-- site-header:end -->
 
   <main id="top">
     <section class="hero container">
@@ -160,14 +162,13 @@
 
       <!-- Case — Tullysub -->
       <article class="case case--tullysub container">
-        <a class="case__cover case__cover--plain case__cover--link" href="tullysub.html">
+        <a class="case__cover case__cover--plain case__cover--link" href="tullysub.html" data-cta="open" aria-label="Open Tullysub case">
           <picture>
             <source media="(max-width: 720px)" srcset="assets/tullysub-cover-mobile.webp">
             <img src="assets/tullysub-cover.webp" width="948" height="580"
                  alt="Three Tullysub app screens: budget dashboard, empty subscriptions list and spending analytics"
                  data-i18n-alt="tullysub.alt">
           </picture>
-          <span class="case__open" data-i18n="tullysub.open">Open Tullysub case</span>
         </a>
         <div class="case__info">
           <div class="case__head">

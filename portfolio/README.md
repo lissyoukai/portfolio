@@ -1,6 +1,6 @@
 # Liss — portfolio
 
-Статический сайт: `index.html` + `styles.css` + `main.js` + папка `assets/`. Без сборки и зависимостей.
+Статический сайт: `index.html`, `tullysub.html`, стили, `main.js` и папка `assets/`. Без сборки и зависимостей.
 
 ## Как посмотреть локально
 Открой `index.html` двойным кликом в браузере.
@@ -12,8 +12,9 @@
 4. Готово: адрес вида `portfolio-xxx.vercel.app`. Любые изменения в GitHub выкатываются на сайт сами.
 
 ## Где что править
+- **Общая шапка** — `components/site-header.html`. После правки запусти `node scripts/sync-header.mjs` и закоммить обновлённые страницы. `node scripts/sync-header.mjs --check` проверяет, что они синхронизированы. Для просмотра и публикации готовых HTML Node.js не нужен.
 - **Тексты EN/RU** — в начале `main.js`, объект `I18N`. Ключи совпадают с атрибутами `data-i18n` в `index.html`.
-- **Ссылки About / Contact** — в `index.html`, помечены `TODO`.
+- **Навигация и контакты в шапке** — в `components/site-header.html`.
 - **Иконка GeologyScience** — сейчас заглушка «GS», помечена `TODO`.
 - **Язык по ссылке** — `?lang=ru` или `?lang=en` в конце адреса (удобно для резюме на hh.ru).
-- **Звёздочки на фоне** — функция `drawSparkles` в `main.js`: символы в `GLYPHS`, плотность — `step`.
+- **Звёздочки на фоне** — функции `buildSky` и `draw` в `main.js`.
