@@ -27,6 +27,7 @@
 .tully-header__inner { min-height: var(--header-h); }
 .tully-header .logo { font-family: var(--font-display); }
 .tully-header .lang__btn { min-height: 44px; min-width: 44px; }
+.tully-header .lang__btn[aria-pressed="false"] { color: var(--tully-subtle); }
 
 .tully-back {
   display: inline-flex;
