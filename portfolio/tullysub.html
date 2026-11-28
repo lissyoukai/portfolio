@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tullysub — Liss Maslichenko</title>
+  <meta name="description" content="Tullysub, a product design case study about shared subscriptions, reimbursements and spending visibility.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tullysub.css">
+  <script src="tullysub.js" defer></script>
+</head>
+<body class="tully">
+  <header class="tully-header">
+    <div class="container tully-header__inner">
+      <a class="logo" data-home href="index.html">₊˚⊹ Liss ⊹˚₊</a>
+      <div class="tully-header__actions">
+        <a class="tully-back" data-home href="index.html#work" data-copy="work">All work</a>
+        <div class="lang" role="group" aria-label="Language" data-label="language" hidden>
+          <button type="button" class="lang__btn" lang="en" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang__btn" lang="ru" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="tully-hero" aria-labelledby="tully-title">
+      <div class="tully-hero__title">
+        <img src="assets/tullysub-icon.png" width="48" height="48" alt="">
+        <h1 id="tully-title">Tullysub</h1>
+      </div>
+      <p class="tully-hero__intro" data-copy="intro">A mobile app concept for seeing what you spend on subscriptions and who owes what on shared plans.</p>
+      <p class="tully-hero__meta"><span data-copy="role">Product Designer</span><span data-copy="dates">December 2025 – April 2026</span></p>
+      <nav class="tully-jump" aria-label="Case sections" data-label="sections">
+        <a href="#shared" data-copy="shared">Shared plans</a>
+        <a href="#spending" data-copy="spending">Spending</a>
+        <a href="#research" data-copy="research">Research</a>
+      </nav>
+      <picture class="tully-hero__image">
+        <source media="(max-width: 600px)" srcset="assets/tullysub-cover-mobile.webp" width="335" height="225">
+        <img src="assets/tullysub-cover.webp" width="948" height="580" fetchpriority="high" alt="Tullysub screens for the budget, subscription list and spending analytics" data-alt="heroAlt">
+      </picture>
+    </section>
+
+    <section class="tully-section" id="shared" aria-labelledby="shared-title">
+      <div class="tully-section__intro">
+        <p class="tully-kicker" data-copy="shared">Shared plans</p>
+        <h2 id="shared-title" data-copy="sharedTitle">See who pays and who’s paid back</h2>
+        <p data-copy="sharedIntro">On a shared plan, the person paying for the service often tracks everyone’s share in chat. The subscription card keeps each person’s role and payment status together.</p>
+      </div>
+      <ul class="tully-phones">
+        <li><a href="assets/tullysub/roles1.webp"><img src="assets/tullysub/roles1.webp" width="540" height="1115" loading="lazy" alt="Enlarge the shared subscription card with the plan owner’s role" data-alt="roles1Alt"></a></li>
+        <li><a href="assets/tullysub/roles2.webp"><img src="assets/tullysub/roles2.webp" width="540" height="1115" loading="lazy" alt="Enlarge the screen for choosing a participant’s role and share" data-alt="roles2Alt"></a></li>
+        <li><a href="assets/tullysub/roles3.webp"><img src="assets/tullysub/roles3.webp" width="540" height="1115" loading="lazy" alt="Enlarge the invitation screen with the participant’s share" data-alt="roles3Alt"></a></li>
+        <li><a href="assets/tullysub/roles4.webp"><img src="assets/tullysub/roles4.webp" width="540" height="1115" loading="lazy" alt="Enlarge the subscription card with roles and payment statuses" data-alt="roles4Alt"></a></li>
+      </ul>
+      <div class="tully-decision">
+        <h3 data-copy="repayTitle">Confirm that a share was paid back</h3>
+        <p data-copy="repayText">A participant marks their share as sent. The plan owner confirms receipt, and the card records that the share has been paid.</p>
+      </div>
+      <a class="tully-figure" href="assets/tullysub/reimbursement.webp">
+        <img src="assets/tullysub/reimbursement.webp" width="1600" height="1330" loading="lazy" alt="Enlarge the flow for recording and confirming a reimbursement" data-alt="repayAlt">
+      </a>
+    </section>
+
+    <section class="tully-section" id="spending" aria-labelledby="spending-title">
+      <div class="tully-section__intro">
+        <p class="tully-kicker" data-copy="spending">Spending</p>
+        <h2 id="spending-title" data-copy="spendTitle">See the month’s total at a glance</h2>
+        <p data-copy="spendIntro">When charges land on different dates, the monthly total is easy to miss. The home screen shows spending against the budget, upcoming charges and the most expensive subscriptions.</p>
+      </div>
+      <a class="tully-figure" href="assets/tullysub/budget.webp">
+        <img src="assets/tullysub/budget.webp" width="1440" height="809" loading="lazy" alt="Enlarge the home screen and monthly budget designs" data-alt="budgetAlt">
+      </a>
+      <div class="tully-decision">
+        <h3 data-copy="trendsTitle">Spot spikes over a longer period</h3>
+        <p data-copy="trendsText">The analytics screen compares 1, 6 and 12 months and calls out spending spikes and subscriptions with overlapping functions.</p>
+      </div>
+      <a class="tully-figure" href="assets/tullysub/trends.webp">
+        <img src="assets/tullysub/trends.webp" width="1440" height="553" loading="lazy" alt="Enlarge the spending trends and insights designs" data-alt="trendsAlt">
+      </a>
+    </section>
+
+    <section class="tully-section" id="research" aria-labelledby="research-title">
+      <div class="tully-section__intro">
+        <p class="tully-kicker" data-copy="research">Research</p>
+        <h2 id="research-title" data-copy="researchTitle">What shaped the prototype</h2>
+        <p data-copy="researchIntro">I reviewed app-store feedback, forum discussions and platform documentation, and tested seven App Store trackers. Two needs stood out: keeping track of recurring charges and knowing who had paid their share of a shared plan.</p>
+      </div>
+      <details class="tully-details">
+        <summary data-copy="researchMore">How the findings informed the design</summary>
+        <p data-copy="researchDetail">Manual entry was common in the apps I tested, and tagging a plan as shared often stopped at the label. That led me to design separate roles and a confirmation flow for repayments, alongside the monthly overview.</p>
+      </details>
+      <div class="tully-outcome">
+        <h3 data-copy="outcomeTitle">Project outcome</h3>
+        <p data-copy="outcomeText">I took the concept from desk research and competitive analysis to mobile flows and a UI system. The prototype shows how someone can check their spending, see who is responsible for a shared plan and record a reimbursement. Product metrics were unavailable.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tully-footer container">
+    <a class="tully-back" data-home href="index.html#work" data-copy="work">All work</a>
+    <a class="tully-back" href="https://t.me/maslichenko">Telegram</a>
+  </footer>
+</body>
+</html>
