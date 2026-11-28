@@ -110,7 +110,7 @@
 .paper-market__scroll {
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 
 .paper-market__scroll:focus-visible {
@@ -129,7 +129,7 @@
 }
 
 .paper-competitor__icon { display: grid; place-items: center; padding: 16px 24px; }
-.paper-competitor__icon img { width: 100px; height: 100px; }
+.paper-competitor__icon img { width: 100px; height: 100px; border-radius: 22px; }
 
 @media (min-width: 721px) {
   .paper-competitor p {
