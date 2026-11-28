@@ -422,24 +422,29 @@ function draw(now) {
   else lastFrame = 0;
 }
 
-window.addEventListener("pointermove", (e) => {
-  if (e.pointerType === "touch") return;
-  pointer = { x: e.clientX, y: e.clientY };
-  requestDraw();
-}, { passive: true });
+function setupSky() {
+  if (!skyCanvas) return;
 
-document.addEventListener("pointerleave", () => { pointer = null; requestDraw(); });
-window.addEventListener("scroll", requestDraw, { passive: true });
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
+    pointer = { x: e.clientX, y: e.clientY };
+    requestDraw();
+  }, { passive: true });
 
-let skyTimer;
-function rebuildSkySoon() {
-  clearTimeout(skyTimer);
-  skyTimer = setTimeout(buildSky, 120);
+  document.addEventListener("pointerleave", () => { pointer = null; requestDraw(); });
+  window.addEventListener("scroll", requestDraw, { passive: true });
+
+  let skyTimer;
+  function rebuildSkySoon() {
+    clearTimeout(skyTimer);
+    skyTimer = setTimeout(buildSky, 120);
+  }
+  window.addEventListener("resize", rebuildSkySoon);
+  window.addEventListener("load", buildSky);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildSky);
+  if ("ResizeObserver" in window) new ResizeObserver(rebuildSkySoon).observe(document.body);
+  buildSky();
 }
-window.addEventListener("resize", rebuildSkySoon);
-window.addEventListener("load", buildSky);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildSky);
-if ("ResizeObserver" in window) new ResizeObserver(rebuildSkySoon).observe(document.body);
 
 /* ================= Entrance & scroll reveal =================
    Content appears one piece after another on load, cases appear as you scroll to them. */
@@ -640,4 +645,4 @@ setupContacts();
 setupCoverPill();
 setupReveal();
 applyLang(initialLang());
-buildSky();
+setupSky();
